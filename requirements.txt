@@ -1,7 +1,11 @@
-flask>=3.0
-flask-sqlalchemy>=3.1
-flask-mail>=0.10
-flask-cors>=4.0
-python-dotenv>=1.0
-gunicorn
-resend
+# Dependencias de producción (Render)
+flask>=3.1,<4
+flask-sqlalchemy>=3.1,<4
+flask-cors>=6.0,<7
+python-dotenv>=1.0,<2
+resend>=2.0,<3
+# Driver Postgres en Python puro (funciona en cualquier versión/arquitectura)
+pg8000>=1.31,<2
+# Base de datos de zonas horarias (necesaria en Windows; en Linux ya existe)
+tzdata>=2024.1
+gunicorn>=23.0,<24

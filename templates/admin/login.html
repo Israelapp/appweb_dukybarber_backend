@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Admin — Duky Barber</title>
   <style>
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -43,12 +44,21 @@
       <div class="error">{{ error }}</div>
     {% endif %}
 
+    {% if not password_configurada %}
+      <div class="error">
+        El panel está desactivado: define la variable de entorno <code>ADMIN_PASSWORD</code> en Render.
+      </div>
+    {% endif %}
+
     <form method="POST">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
       <label for="usuario">Usuario</label>
-      <input type="text" id="usuario" name="usuario" placeholder="admin" required autofocus>
+      <input type="text" id="usuario" name="usuario" placeholder="{{ username_hint }}"
+             autocomplete="username" required autofocus>
 
       <label for="clave">Contraseña</label>
-      <input type="password" id="clave" name="clave" placeholder="••••••••" required>
+      <input type="password" id="clave" name="clave" placeholder="••••••••"
+             autocomplete="current-password" required>
 
       <button type="submit">Entrar</button>
     </form>

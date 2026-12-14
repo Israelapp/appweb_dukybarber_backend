@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Configuración — Admin</title>
   <style>
     *,
@@ -234,6 +235,7 @@
     {% endwith %}
 
     <form method="POST">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 
       <div class="card">
         <p class="card-title">📋 Datos del negocio</p>

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Admin — {{ cfg.nombre_negocio }}</title>
   <style>
     *,
@@ -433,6 +434,7 @@
               <div class="actions">
                 {% if r.estado != 'confirmada' %}
                 <form method="POST" action="{{ url_for('admin.cambiar_estado', id=r.id) }}">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                   <input type="hidden" name="estado" value="confirmada">
                   <input type="hidden" name="filtro_actual" value="{{ estado_filtro }}">
                   <button type="submit" class="btn-sm btn-confirm">Confirmar</button>
@@ -444,6 +446,7 @@
                 {% endif %}
                 <form method="POST" action="{{ url_for('admin.eliminar', id=r.id) }}"
                   onsubmit="return confirm('¿Eliminar reserva de {{ r.nombre }}?')">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                   <button type="submit" class="btn-sm btn-delete">Eliminar</button>
                 </form>
               </div>
@@ -466,6 +469,7 @@
       <h3>Cancelar reserva de <span id="modalNombre"></span></h3>
       <p class="hint">Puedes añadir un mensaje para el cliente (opcional). Se incluirá en el email de cancelación.</p>
       <form method="POST" id="formCancelar">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
         <input type="hidden" name="estado" value="cancelada">
         <input type="hidden" name="filtro_actual" id="modalFiltro" value="todas">
         <textarea name="mensaje"

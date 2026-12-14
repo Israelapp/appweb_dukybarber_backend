@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>QR — {{ cfg.nombre_negocio }}</title>
   <style>
     *,
@@ -223,6 +224,7 @@
     {% endwith %}
 
     <form method="POST" style="margin-bottom:2rem;text-align:left;">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
       <div class="form-group">
         <label>URL de tu página web</label>
         <input type="text" name="url" value="{{ url }}" placeholder="https://www.dukybarber.es/">
