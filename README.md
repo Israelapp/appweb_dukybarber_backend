@@ -126,10 +126,16 @@ fechas pasadas, validación, endpoints protegidos, CSRF y login.
 
 ## Panel de administración
 
-- `/admin/login` → sesión con rate limit (5 intentos / 5 min por IP).
-- `/admin/` → dashboard con reservas, cambio de estado y borrado.
+- `/admin/login` → sesión con rate limit (5 intentos / 15 min por IP).
+- `/admin/` → dashboard con métricas (total, pendientes, confirmadas, canceladas y próximas),
+  filtros por estado, tabla responsive y cancelación con mensaje opcional al cliente.
 - `/admin/configuracion` → horario, días, duración base, pausa y datos del negocio.
-- `/admin/qr` → QR descargable de la página de reservas.
+- `/admin/qr` → QR descargable e imprimible de la página de reservas.
+
+El panel comparte `templates/admin/_base.html` (misma identidad negro/dorado que la web
+pública): navegación lateral en escritorio, barra de iconos en móvil, estados con
+badges y envío de `noindex`. El generador del QR se sirve desde `static/` sin CDN;
+la licencia MIT está en `static/LICENSE-qrcode.txt`.
 
 Todos los formularios llevan token CSRF y las páginas del panel envían `noindex`.
 Detrás de Render, `ProxyFix` hace que el rate limit use la IP real del cliente.
@@ -167,7 +173,8 @@ backend/
 │  ├─ admin.py            # panel HTML (login, dashboard, config, QR)
 │  └─ email_service.py    # Resend con hilos, reintentos y escape de HTML
 ├─ services/catalogo.py   # catálogo: ids, nombres, duración y precio
-├─ templates/admin/       # plantillas del panel
+├─ templates/admin/       # _base.html + login, panel, configuración y QR
+├─ static/                # generador QR local y su licencia MIT
 ├─ tests/                 # pytest
 ├─ render.yaml / Procfile
 └─ requirements*.txt
