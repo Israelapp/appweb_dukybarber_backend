@@ -153,7 +153,7 @@ def enviar_cambio_estado(reserva, mensaje_personalizado: str = "") -> None:
         + _detalle_reserva(reserva)
         + mensaje_extra
         + '<p style="color:#888880;font-size:0.85rem;">'
-        "Si tienes dudas, contáctanos por Instagram o llámanos.</p>"
+        "Si tienes dudas, responde a este correo o contáctanos por Instagram.</p>"
         + _FOOTER
         + "</div>"
     )

@@ -148,7 +148,7 @@ def _validar_reserva(data: dict, cfg: Configuracion) -> tuple[dict, dict]:
         errores["email"] = "El email no parece válido."
 
     if telefono and not TELEFONO_ES.match(telefono):
-        errores["telefono"] = "Teléfono inválido. Ej: 612345678 o +34612345678"
+        errores["telefono"] = "Teléfono inválido. Debe ser un número español de 9 dígitos."
 
     if not servicio:
         errores["servicio"] = "Selecciona un servicio."

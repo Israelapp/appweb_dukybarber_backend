@@ -76,7 +76,7 @@ Ejemplo de reserva:
 ```bash
 curl -X POST http://127.0.0.1:5000/api/reservas \
   -H "Content-Type: application/json" \
-  -d '{"nombre":"Ana","email":"ana@example.com","telefono":"612345678","servicio":"fade","fecha_hora":"2026-12-15T10:30","website":""}'
+  -d '{"nombre":"Ana","email":"ana@example.com","telefono":"600000000","servicio":"fade","fecha_hora":"2026-12-15T10:30","website":""}'
 ```
 
 Respuestas relevantes:

@@ -7,10 +7,10 @@ mostrarlos, pero nunca decide cuánto dura una cita ni cuánto cuesta.
 from __future__ import annotations
 
 SERVICIOS = (
-    {"id": "fade", "nombre": "Fade & Style", "duracion": 30, "precio": 10},
-    {"id": "clasico", "nombre": "Corte a tijera", "duracion": 45, "precio": 15},
-    {"id": "barba", "nombre": "Barba & perfilado", "duracion": 30, "precio": 10},
-    {"id": "completo", "nombre": "Servicio completo", "duracion": 60, "precio": 20},
+    {"id": "fade", "nombre": "Fade & Style", "duracion": 30, "precio": 15},
+    {"id": "clasico", "nombre": "Corte a tijera", "duracion": 45, "precio": 20},
+    {"id": "barba", "nombre": "Barba & perfilado", "duracion": 30, "precio": 15},
+    {"id": "completo", "nombre": "Servicio completo", "duracion": 60, "precio": 25},
 )
 
 _POR_ID = {servicio["id"]: servicio for servicio in SERVICIOS}

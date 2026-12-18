@@ -20,7 +20,7 @@ def _payload(fecha_hora: str, email: str = "cliente@example.com", servicio: str 
     return {
         "nombre": "Cliente de Prueba",
         "email": email,
-        "telefono": "612345678",
+        "telefono": "600000000",
         "servicio": servicio,
         "fecha_hora": fecha_hora,
     }
